@@ -1,13 +1,25 @@
 // WebRTC call client + shared call UI.
 //
-// Media is peer-to-peer. The server only relays SDP/ICE over long-polled HTTP,
-// so the call works on hospital Wi-Fi, mobile hotspots and behind tunnels.
+// Media is peer-to-peer. The server only relays SDP/ICE over short-polled HTTP,
+// so the call works on hospital Wi-Fi, mobile hotspots, tunnels and single-worker
+// hosts such as PythonAnywhere's free tier.
 
 import { $, avatarStyle, clock, escapeHtml, initials, toast } from "./common.js";
 
 const DEFAULT_ICE = [
   { urls: ["stun:stun.l.google.com:19302", "stun:stun1.l.google.com:19302"] },
 ];
+
+// Signaling transport tuning. A long-poll (holding the request open for up to
+// 25s) is efficient on a threaded server, but it blocks hosts that run the
+// whole app in a single worker (for example PythonAnywhere's free tier): while
+// one person's poll is open, the other person's requests cannot be served, so
+// SDP offers and ICE candidates trickle through too slowly and the call stays
+// on "Connecting…". Short polling keeps every request tiny, so signaling works
+// there too. On Render/self-hosted servers it simply costs a few extra small
+// requests per second while a call is open.
+const POLL_TIMEOUT_S = 0; // 0 = return immediately; >0 = long-poll seconds
+const POLL_IDLE_MS = 500; // pause between empty polls (keeps CPU use low)
 
 export class CallSession {
   constructor(options) {
@@ -233,7 +245,10 @@ export class CallSession {
     while (this.running) {
       let res;
       try {
-        const params = new URLSearchParams({ since: String(this.cursor), timeout: "25" });
+        const params = new URLSearchParams({
+          since: String(this.cursor),
+          timeout: String(POLL_TIMEOUT_S),
+        });
         if (this.token) params.set("token", this.token);
         const response = await fetch(
           `/api/appointments/${encodeURIComponent(this.appointmentId)}/signal?${params}`,
@@ -262,6 +277,10 @@ export class CallSession {
       if (res.status === "completed" || res.status === "cancelled") {
         this._finish("completed", "This consultation has ended.");
         return;
+      }
+
+      if (!(res.messages || []).length && this.running) {
+        await new Promise((resolve) => window.setTimeout(resolve, POLL_IDLE_MS));
       }
     }
   }
