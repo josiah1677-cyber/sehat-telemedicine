@@ -1,0 +1,491 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0e7c6b">
+  <title>{{ cfg.name }} — {{ cfg.tagline }}</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='9' fill='%230e7c6b'/%3E%3Cpath d='M6 17h5l3-7 4 13 3-6h5' fill='none' stroke='white' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="/static/css/styles.css">
+</head>
+<body>
+  <svg class="sprite" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+    <symbol id="i-video" viewBox="0 0 24 24"><path d="M23 7l-7 5 7 5V7z"/><rect x="1" y="5" width="15" height="14" rx="2"/></symbol>
+    <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="M9 12l2 2 4-4"/></symbol>
+    <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></symbol>
+    <symbol id="i-star" viewBox="0 0 24 24"><path d="M12 2l3.1 6.3 6.9 1-5 4.9 1.2 6.8-6.2-3.3-6.2 3.3L7 14.2 2 9.3l6.9-1z"/></symbol>
+    <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14"/><path d="M13 6l6 6-6 6"/></symbol>
+    <symbol id="i-chevron" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5"/></symbol>
+    <symbol id="i-x" viewBox="0 0 24 24"><path d="M18 6L6 18M6 6l12 12"/></symbol>
+    <symbol id="i-mic" viewBox="0 0 24 24"><rect x="9" y="2" width="6" height="12" rx="3"/><path d="M5 10v1a7 7 0 0 0 14 0v-1M12 18v4M8 22h8"/></symbol>
+    <symbol id="i-mic-off" viewBox="0 0 24 24"><path d="M9 9v4a3 3 0 0 0 4.6 2.5"/><path d="M15 9.3V5a3 3 0 0 0-6 0"/><path d="M19 10v1a7 7 0 0 1-10.7 6"/><path d="M5 10v1a7 7 0 0 0 .7 3"/><path d="M12 18v4M8 22h8M3 3l18 18"/></symbol>
+    <symbol id="i-cam" viewBox="0 0 24 24"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></symbol>
+    <symbol id="i-cam-off" viewBox="0 0 24 24"><path d="M1 1l22 22"/><path d="M21 21H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h3m4-3h4l2 3h4a2 2 0 0 1 2 2v9"/><path d="M9.5 9.5a4 4 0 0 0 5 5"/></symbol>
+    <symbol id="i-screen" viewBox="0 0 24 24"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/></symbol>
+    <symbol id="i-message" viewBox="0 0 24 24"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></symbol>
+    <symbol id="i-phone-off" viewBox="0 0 24 24"><path d="M10.7 13.3a16 16 0 0 0 3.6 2.2l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.5 2.8.6A2 2 0 0 1 22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3M5.6 15.6a19.8 19.8 0 0 1-3-8.7A2 2 0 0 1 4.5 5h3a2 2 0 0 1 2 1.7c.1 1 .3 1.9.7 2.8M1 1l22 22"/></symbol>
+    <symbol id="i-user" viewBox="0 0 24 24"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></symbol>
+    <symbol id="i-lock" viewBox="0 0 24 24"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></symbol>
+    <symbol id="i-stethoscope" viewBox="0 0 24 24"><path d="M6 3v6a5 5 0 0 0 10 0V3"/><path d="M4 3h4M14 3h4"/><path d="M11 14v2a5 5 0 0 0 10 0v-3"/><circle cx="21" cy="11" r="2"/></symbol>
+    <symbol id="i-heart" viewBox="0 0 24 24"><path d="M20.8 5.6a5.5 5.5 0 0 0-7.8 0L12 6.6l-1-1a5.5 5.5 0 0 0-7.8 7.8l1 1L12 22l7.8-7.6 1-1a5.5 5.5 0 0 0 0-7.8z"/></symbol>
+    <symbol id="i-brain" viewBox="0 0 24 24"><path d="M9 4a3 3 0 0 0-3 3 3 3 0 0 0-2 5 3 3 0 0 0 1 5 3 3 0 0 0 4 2V4zM15 4a3 3 0 0 1 3 3 3 3 0 0 1 2 5 3 3 0 0 1-1 5 3 3 0 0 1-4 2V4z"/><path d="M12 4v16"/></symbol>
+    <symbol id="i-tooth" viewBox="0 0 24 24"><path d="M12 5.5C10 3 6 3 5 5c-1.2 2.4-1.5 5 .2 8 1 1.8 1 6 2.3 6 1.5 0 1-4.5 2.5-4.5h4c1.5 0 1 4.5 2.5 4.5 1.3 0 1.3-4.2 2.3-6 1.7-3 1.4-5.6.2-8-1-2-5-2-7 .5z"/></symbol>
+    <symbol id="i-bone" viewBox="0 0 24 24"><path d="M7 7a2.5 2.5 0 1 1-3 4 2.5 2.5 0 0 1 3-4zM17 17a2.5 2.5 0 1 1 3-4 2.5 2.5 0 0 1-3 4z"/><path d="M8.5 8.5l7 7"/></symbol>
+    <symbol id="i-leaf" viewBox="0 0 24 24"><path d="M11 20A7 7 0 0 1 4 13c0-6 8-10 16-10 0 8-4 16-10 16z"/><path d="M4 21c3-6 7-10 13-13"/></symbol>
+    <symbol id="i-baby" viewBox="0 0 24 24"><circle cx="12" cy="8" r="5"/><path d="M9 8h.01M15 8h.01M10 11c1 1 3 1 4 0"/><path d="M5 21v-2a6 6 0 0 1 6-6h2a6 6 0 0 1 6 6v2"/></symbol>
+    <symbol id="i-spark" viewBox="0 0 24 24"><path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z"/><path d="M19 16l.8 2.2L22 19l-2.2.8L19 22l-.8-2.2L16 19l2.2-.8z"/></symbol>
+  </svg>
+
+  <header class="site-header" id="siteHeader">
+    <div class="container header-inner">
+      <a class="brand" href="#/">
+        <span class="brand-mark"><svg><use href="#i-spark"/></svg></span>
+        <span class="brand-name">{{ cfg.name }}</span>
+      </a>
+      <nav class="site-nav" id="siteNav">
+        <a href="#doctors">Doctors</a>
+        <a href="#how">How it works</a>
+        <a href="#pricing">Pricing</a>
+        <a href="/portal">For doctors</a>
+      </nav>
+      <div class="header-actions">
+        <a class="btn btn-ghost btn-sm hide-sm" href="/portal">Portal</a>
+        <button class="btn btn-primary btn-sm" type="button" data-book>
+          Consult now
+          <svg class="icon"><use href="#i-arrow"/></svg>
+        </button>
+        <button class="nav-toggle" type="button" id="navToggle" aria-label="Menu">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <!-- ============================== HOME ============================== -->
+    <section class="view" id="view-home">
+      <div class="hero">
+        <div class="container hero-inner">
+          <div class="hero-copy">
+            <span class="eyebrow"><span class="live-dot"></span> <span id="onlineLabel">Doctors online now</span></span>
+            <h1>Talk to a doctor <em>in minutes</em>, not weeks.</h1>
+            <p class="hero-sub">Private video consultations for everyday health — fever, skin,
+              stress, kids, prescriptions and more. No waiting rooms, no travel.</p>
+            <div class="hero-actions">
+              <button class="btn btn-primary btn-lg" type="button" data-book>
+                Consult a doctor
+                <svg class="icon"><use href="#i-arrow"/></svg>
+              </button>
+              <a class="btn btn-ghost btn-lg" href="#how">How it works</a>
+            </div>
+            <ul class="hero-trust">
+              <li><svg class="icon"><use href="#i-shield"/></svg> Verified doctors</li>
+              <li><svg class="icon"><use href="#i-lock"/></svg> Private &amp; encrypted</li>
+              <li><svg class="icon"><use href="#i-clock"/></svg> 15-minute visit</li>
+            </ul>
+          </div>
+          <div class="hero-art" aria-hidden="true">
+            <div class="call-demo">
+              <div class="call-demo-top">
+                <span class="demo-dots"><i></i><i></i><i></i></span>
+                <span class="demo-live"><span class="live-dot"></span> Live consultation</span>
+              </div>
+              <div class="call-demo-body">
+                <div class="demo-avatar">
+                  <span class="ring r1"></span><span class="ring r2"></span>
+                  <span class="avatar avatar-xl" data-demo-avatar>AR</span>
+                </div>
+                <div class="demo-name">Dr. Aisha Rahman</div>
+                <div class="demo-role">General physician · 12 yrs</div>
+                <div class="demo-wave"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+              </div>
+              <div class="call-demo-foot">
+                <span class="demo-ctrl"><svg class="icon"><use href="#i-mic"/></svg></span>
+                <span class="demo-ctrl"><svg class="icon"><use href="#i-cam"/></svg></span>
+                <span class="demo-ctrl end"><svg class="icon"><use href="#i-phone-off"/></svg></span>
+              </div>
+            </div>
+            <div class="price-float">
+              <span class="price-float-label">Flat consultation fee</span>
+              <strong data-price>₹70</strong>
+              <span class="price-float-note">Local pricing</span>
+            </div>
+            <div class="trust-float"><svg class="icon"><use href="#i-check"/></svg> Prescription in chat</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="marquee-wrap">
+        <div class="container marquee">
+          <span>General medicine</span><span>Dermatology</span><span>Pediatrics</span>
+          <span>Gynecology</span><span>Cardiology</span><span>Psychiatry</span><span>Nutrition</span>
+        </div>
+      </div>
+
+      <section class="section" id="specialties">
+        <div class="container">
+          <div class="section-head">
+            <span class="kicker">Specialities</span>
+            <h2>Care for the whole family</h2>
+            <p>Pick a speciality or browse every doctor available right now.</p>
+          </div>
+          <div class="specialty-grid" id="specialtyGrid"></div>
+        </div>
+      </section>
+
+      <section class="section section-tint" id="doctors">
+        <div class="container">
+          <div class="section-head split">
+            <div>
+              <span class="kicker">Our doctors</span>
+              <h2>Available for a video visit</h2>
+            </div>
+            <div class="online-pill"><span class="live-dot"></span> <span id="onlineCount">0</span> online now</div>
+          </div>
+          <div class="chips" id="specialtyFilters"></div>
+          <div class="doctor-grid" id="doctorGrid">
+            <div class="skeleton-card"></div><div class="skeleton-card"></div><div class="skeleton-card"></div>
+          </div>
+          <div class="empty-state" id="doctorEmpty" hidden>
+            <div class="empty-icon"><svg class="icon"><use href="#i-stethoscope"/></svg></div>
+            <h3>No doctors listed yet</h3>
+            <p>Once the admin adds doctors, they will appear here with live availability.</p>
+            <a class="btn btn-ghost btn-sm" href="/portal">Go to admin portal</a>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" id="how">
+        <div class="container">
+          <div class="section-head">
+            <span class="kicker">How it works</span>
+            <h2>Three steps to feeling better</h2>
+          </div>
+          <div class="steps">
+            <article class="step">
+              <span class="step-num">01</span>
+              <div class="step-icon"><svg class="icon"><use href="#i-user"/></svg></div>
+              <h3>Choose a doctor</h3>
+              <p>Browse verified specialists, see who is online and pick the right one for your concern.</p>
+            </article>
+            <article class="step">
+              <span class="step-num">02</span>
+              <div class="step-icon"><svg class="icon"><use href="#i-lock"/></svg></div>
+              <h3>Pay securely</h3>
+              <p>One flat, local price. No hidden charges, no subscription, no surprise bills later.</p>
+            </article>
+            <article class="step">
+              <span class="step-num">03</span>
+              <div class="step-icon"><svg class="icon"><use href="#i-video"/></svg></div>
+              <h3>Join the video call</h3>
+              <p>Your doctor joins in the browser. Get advice, a prescription and a follow-up plan.</p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section class="section section-dark" id="pricing">
+        <div class="container pricing-inner">
+          <div class="pricing-copy">
+            <span class="kicker light">Simple pricing</span>
+            <h2>One fair price, everywhere.</h2>
+            <p>₹70 is the anchor for India. Every other country gets its own local price point —
+              not a live conversion — so the fee stays fair and predictable wherever you are.</p>
+            <ul class="pricing-points">
+              <li><svg class="icon"><use href="#i-check"/></svg> One consultation, one flat fee</li>
+              <li><svg class="icon"><use href="#i-check"/></svg> 15 minutes with a licensed doctor</li>
+              <li><svg class="icon"><use href="#i-check"/></svg> Digital prescription included</li>
+              <li><svg class="icon"><use href="#i-check"/></svg> No account or app needed</li>
+            </ul>
+          </div>
+          <div class="price-card">
+            <div class="price-card-top">
+              <span class="price-card-label">Consultation fee</span>
+              <div class="region">
+                <label class="sr-only" for="regionSelect">Your region</label>
+                <select id="regionSelect" class="region-select"></select>
+                <svg class="icon"><use href="#i-chevron"/></svg>
+              </div>
+            </div>
+            <div class="price-card-amount"><span data-price>₹70</span><small>/ visit</small></div>
+            <div class="price-card-meta">
+              <span id="priceCountry">India</span>
+              <span class="dot-sep">·</span>
+              <span>Local rate, not a currency conversion</span>
+            </div>
+            <button class="btn btn-primary btn-block btn-lg" type="button" data-book>Book a consultation</button>
+            <div class="price-card-foot"><svg class="icon"><use href="#i-lock"/></svg> Secure payment · Instant confirmation</div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" id="faq">
+        <div class="container faq-inner">
+          <div class="section-head">
+            <span class="kicker">Questions</span>
+            <h2>Good to know</h2>
+          </div>
+          <div class="faq-list">
+            <details>
+              <summary>Is this a replacement for an emergency room?</summary>
+              <p>No. If you have chest pain, trouble breathing, heavy bleeding or any life-threatening
+                symptom, call your local emergency number immediately (112 in India, 911 in the US).</p>
+            </details>
+            <details>
+              <summary>Why is the price different in different countries?</summary>
+              <p>We set a fair local price for each market instead of converting ₹70 at the exchange
+                rate. India pays ₹70; the US pays $3; the UK pays £2.50, and so on.</p>
+            </details>
+            <details>
+              <summary>Do I need to install an app?</summary>
+              <p>No. The consultation runs in your browser using encrypted WebRTC video. You only need
+                a camera, a microphone and an internet connection.</p>
+            </details>
+            <details>
+              <summary>Can I get a prescription?</summary>
+              <p>Where legally allowed, doctors can share a digital prescription after the call. Ask
+                your doctor during the consultation.</p>
+            </details>
+            <details>
+              <summary>What if the doctor doesn't join?</summary>
+              <p>You stay in a private waiting room. If no doctor joins within the promised window,
+                contact support and we arrange a refund or a new slot.</p>
+            </details>
+          </div>
+        </div>
+      </section>
+    </section>
+
+    <!-- ============================== BOOK ============================== -->
+    <section class="view" id="view-book" hidden>
+      <div class="container book-layout">
+        <div class="book-main">
+          <button class="back-link" type="button" data-back>
+            <svg class="icon"><use href="#i-arrow"/></svg> Back
+          </button>
+          <ol class="stepper" id="stepper">
+            <li class="active" data-step="1"><span>1</span> Your details</li>
+            <li data-step="2"><span>2</span> Payment</li>
+            <li data-step="3"><span>3</span> Consultation</li>
+          </ol>
+
+          <div class="panel" id="bookStepDetails">
+            <h2 class="panel-title">Tell us who we're seeing</h2>
+            <p class="panel-sub">Only the doctor you book can see these details.</p>
+            <form id="detailsForm" class="form" novalidate>
+              <div class="field">
+                <label for="fName">Full name</label>
+                <input id="fName" name="name" type="text" autocomplete="name" maxlength="80" required placeholder="e.g. Priya Sharma">
+              </div>
+              <div class="grid-2">
+                <div class="field">
+                  <label for="fPhone">Phone <span class="opt">(optional)</span></label>
+                  <input id="fPhone" name="phone" type="tel" autocomplete="tel" maxlength="30" placeholder="For call reminders">
+                </div>
+                <div class="field">
+                  <label for="fCountry">Country</label>
+                  <select id="fCountry" name="country" class="input"></select>
+                </div>
+              </div>
+              <div class="field">
+                <label for="fReason">What would you like help with?</label>
+                <textarea id="fReason" name="reason" rows="4" maxlength="1000"
+                  placeholder="Briefly describe your symptoms or concern"></textarea>
+                <span class="hint">Shared only with your doctor. Avoid sensitive ID numbers.</span>
+              </div>
+              <label class="check">
+                <input type="checkbox" id="fConsent" required>
+                <span>I understand this is not for emergencies, and I agree to the consultation terms.</span>
+              </label>
+              <button class="btn btn-primary btn-lg btn-block" type="submit">
+                Continue to payment <svg class="icon"><use href="#i-arrow"/></svg>
+              </button>
+              <p class="form-error" id="detailsError" role="alert" hidden></p>
+            </form>
+          </div>
+
+          <div class="panel" id="bookStepPay" hidden>
+            <h2 class="panel-title">Confirm and pay</h2>
+            <p class="panel-sub">Your slot is held while you pay.</p>
+            <div class="pay-summary">
+              <div class="pay-row"><span>Consultation with</span><strong id="payDoctorName">—</strong></div>
+              <div class="pay-row"><span>Duration</span><strong id="payDuration">15 minutes</strong></div>
+              <div class="pay-row"><span>Payment</span><strong id="payGateway">Secure checkout</strong></div>
+              <div class="pay-row total"><span>Total</span><strong data-price>₹70</strong></div>
+            </div>
+            <div class="pay-method" id="payMethod">
+              <div class="pay-method-icon"><svg class="icon"><use href="#i-lock"/></svg></div>
+              <div>
+                <div class="pay-method-title" id="payMethodTitle">Card, UPI or netbanking</div>
+                <div class="pay-method-sub">Encrypted payment. We never see your card details.</div>
+              </div>
+            </div>
+            <div class="test-banner" id="testBanner" hidden>
+              <strong>Demo mode</strong> — no real money is charged. Add your Razorpay keys in
+              <code>.env</code> to accept live payments.
+            </div>
+            <button class="btn btn-primary btn-lg btn-block" type="button" id="payButton">
+              Pay <span data-price>₹70</span>
+            </button>
+            <button class="btn btn-ghost btn-block" type="button" data-back>Change details</button>
+            <p class="form-error" id="payError" role="alert" hidden></p>
+          </div>
+
+          <div class="panel panel-success" id="bookStepDone" hidden>
+            <div class="success-mark"><svg class="icon"><use href="#i-check"/></svg></div>
+            <h2 class="panel-title">Payment successful</h2>
+            <p class="panel-sub">Your consultation is confirmed. Head to the waiting room and your
+              doctor will join shortly.</p>
+            <button class="btn btn-primary btn-lg btn-block" type="button" id="enterRoom">
+              Enter waiting room <svg class="icon"><use href="#i-arrow"/></svg>
+            </button>
+            <p class="tiny-center" id="doneRef"></p>
+          </div>
+        </div>
+
+        <aside class="book-side">
+          <div class="summary-card" id="bookSummary"></div>
+          <div class="side-note">
+            <svg class="icon"><use href="#i-shield"/></svg>
+            <p><strong>Private by design.</strong> Video is end-to-end encrypted between you and
+              your doctor. The server only relays connection setup.</p>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- ============================== WAITING ROOM ============================== -->
+    <section class="view" id="view-wait" hidden>
+      <div class="container wait-wrap">
+        <div class="wait-card" id="waitCard">
+          <div class="wait-top">
+            <span class="status-chip" id="waitStatus"><span class="live-dot"></span> Confirmed</span>
+            <span class="wait-ref" id="waitRef"></span>
+          </div>
+          <div class="wait-doctor" id="waitDoctor"></div>
+          <div class="wait-anim"><span></span><span></span><span></span></div>
+          <h2 class="wait-title" id="waitTitle">Waiting for your doctor</h2>
+          <p class="wait-sub" id="waitSub">Keep this page open. You'll join the video call automatically.</p>
+          <div class="wait-timer" id="waitTimer">00:00</div>
+          <button class="btn btn-primary btn-lg btn-block" type="button" id="joinNow" hidden>
+            Join call now <svg class="icon"><use href="#i-video"/></svg>
+          </button>
+          <div class="wait-tips">
+            <span><svg class="icon"><use href="#i-cam"/></svg> Test your camera</span>
+            <span><svg class="icon"><use href="#i-mic"/></svg> Use headphones</span>
+            <span><svg class="icon"><use href="#i-lock"/></svg> Quiet, private room</span>
+          </div>
+          <div class="wait-actions">
+            <button class="link-danger" type="button" id="cancelAppt">Cancel consultation</button>
+            <button class="link-muted" type="button" id="copyLink">Copy resume link</button>
+          </div>
+        </div>
+        <div class="wait-side" id="waitSide"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer" id="siteFooter">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <a class="brand" href="#/">
+          <span class="brand-mark"><svg><use href="#i-spark"/></svg></span>
+          <span class="brand-name">{{ cfg.name }}</span>
+        </a>
+        <p>{{ cfg.tagline }}</p>
+        <p class="footer-note">Not for medical emergencies. Call your local emergency number.</p>
+      </div>
+      <div class="footer-cols">
+        <div>
+          <h4>Patients</h4>
+          <a href="#doctors">Find a doctor</a>
+          <a href="#pricing">Pricing</a>
+          <a href="#how">How it works</a>
+          <a href="#faq">FAQ</a>
+        </div>
+        <div>
+          <h4>Doctors</h4>
+          <a href="/portal">Doctor portal</a>
+          <a href="/portal">Admin</a>
+        </div>
+        <div>
+          <h4>Company</h4>
+          <a href="#faq">Privacy</a>
+          <a href="#faq">Terms</a>
+          <a href="mailto:{{ cfg.supportEmail }}">Contact</a>
+        </div>
+      </div>
+    </div>
+    <div class="container footer-bottom">
+      <span>© <span id="year"></span> {{ cfg.name }}. All rights reserved.</span>
+      <span>Made for better access to care.</span>
+    </div>
+  </footer>
+
+  <!-- ============================== CALL STAGE ============================== -->
+  <section class="call-stage" id="callStage" data-call-stage hidden>
+    <div class="call-topbar">
+      <div class="call-peer">
+        <span class="avatar avatar-sm" data-call-avatar></span>
+        <div>
+          <div class="call-peer-name" data-call-name>Doctor</div>
+          <div class="call-peer-sub" data-call-spec>Consultation</div>
+        </div>
+      </div>
+      <div class="call-meta">
+        <span class="call-status" data-call-status>Connecting…</span>
+        <span class="call-timer" data-call-timer>00:00</span>
+      </div>
+    </div>
+    <div class="call-videos">
+      <video class="remote-video" data-call-remote autoplay playsinline></video>
+      <div class="call-placeholder" data-call-placeholder>
+        <span class="avatar avatar-xl" data-call-placeholder-avatar>DR</span>
+        <p data-call-placeholder-text>Waiting for the doctor to join…</p>
+      </div>
+      <video class="local-video" data-call-local autoplay playsinline muted></video>
+      <div class="call-quality" data-call-quality hidden><span class="q-dot"></span> <span data-call-quality-text>Good connection</span></div>
+      <div class="call-ended" data-call-ended hidden>
+        <div class="success-mark"><svg class="icon"><use href="#i-check"/></svg></div>
+        <h3 data-call-ended-title>Consultation ended</h3>
+        <p data-call-ended-text>Take care — your summary is below.</p>
+        <button class="btn btn-primary" type="button" data-call-close>Back to home</button>
+      </div>
+    </div>
+    <div class="call-controls">
+      <button class="ctrl" type="button" data-action="mic" aria-label="Toggle microphone">
+        <svg class="icon"><use href="#i-mic"/></svg><span>Mute</span>
+      </button>
+      <button class="ctrl" type="button" data-action="cam" aria-label="Toggle camera">
+        <svg class="icon"><use href="#i-cam"/></svg><span>Camera</span>
+      </button>
+      <button class="ctrl hide-sm" type="button" data-action="screen" aria-label="Share screen">
+        <svg class="icon"><use href="#i-screen"/></svg><span>Share</span>
+      </button>
+      <button class="ctrl" type="button" data-action="chat" aria-label="Chat">
+        <svg class="icon"><use href="#i-message"/></svg><span>Chat</span>
+      </button>
+      <button class="ctrl ctrl-end" type="button" data-action="end" aria-label="End call">
+        <svg class="icon"><use href="#i-phone-off"/></svg><span>End</span>
+      </button>
+    </div>
+    <aside class="chat-panel" data-chat-panel hidden>
+      <div class="chat-head">
+        <strong>In-call chat</strong>
+        <button class="icon-btn" type="button" data-chat-close aria-label="Close chat"><svg class="icon"><use href="#i-x"/></svg></button>
+      </div>
+      <div class="chat-messages" data-chat-messages></div>
+      <form class="chat-form" data-chat-form>
+        <input type="text" maxlength="2000" placeholder="Message your doctor…" data-chat-input autocomplete="off">
+        <button class="btn btn-primary btn-sm" type="submit">Send</button>
+      </form>
+    </aside>
+  </section>
+
+  <div class="toast-stack" id="toasts" aria-live="polite"></div>
+  <div class="modal-root" id="modalRoot" hidden></div>
+
+  <script type="module" src="/static/js/patient.js"></script>
+</body>
+</html>
