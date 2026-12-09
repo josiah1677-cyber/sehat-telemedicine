@@ -2,7 +2,7 @@ import {
   $, $$, api, avatarStyle, clock, escapeHtml, formatDate, formatDay,
   initials, money, openModal, closeModal, confirmDialog, toast,
 } from "./common.js";
-import { CallSession, mountCallUi } from "./call.js";
+import { CallSession, mountCallUi } from "./call.js?v=2";
 
 const BACKEND = "Sehat";
 

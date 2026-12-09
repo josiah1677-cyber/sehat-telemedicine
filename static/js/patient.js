@@ -2,7 +2,7 @@ import {
   $, $$, api, avatarStyle, clock, detectCountry, escapeHtml, formatDate,
   initials, money, openModal, confirmDialog, store, stored, timezone, toast,
 } from "./common.js";
-import { CallSession, mountCallUi } from "./call.js";
+import { CallSession, mountCallUi } from "./call.js?v=2";
 
 const STORE_KEY = "sehat.appointment";
 const SPECIALTY_ICONS = {
